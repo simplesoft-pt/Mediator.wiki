@@ -31,3 +31,21 @@ public class DeleteUserCommand : Command, ICommand {
   public Guid UserId { get; set; }
 }
 ```
+
+## Handling a command
+
+To handle a command just implement the `ICommandHandler<TCommand>` or `ICommandHandler<TCommand,TResult>` interfaces:
+
+```csharp
+public class UserCommandHandler : ICommandHandler<CreateUserCommand,Guid>, ICommandHandler<DeleteUserCommand> {
+  public async Task<Guid> HandleAsync(CreateUserCommand cmd, CancellationToken ct) {
+    var userId = Guid.NewGuid();
+    // try store the new user
+    return userId;
+  }
+
+  public async Task HandleAsync(DeleteUserCommand cmd, CancellationToken ct) {
+    // delete the user
+  }
+}
+```
