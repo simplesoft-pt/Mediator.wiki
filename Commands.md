@@ -9,6 +9,7 @@ The following interfaces and abstract classes are used to implement the command 
 * `Command<TResult>` - abstract class that implements the `ICommand<TResult>` interface;
 * `ICommandHandler<TCommand>` - interface that will handle asynchronously a `TCommand` instance extending from `ICommand`;
 * `ICommandHandler<TCommand,TResult>` - interface that will handle asynchronously a `TCommand` instance extending from `ICommand<TResult>` and returning a given operation result;
+* `CommandHandlerNotFoundException` - exception thrown if no handler is found by the mediator when publishing a command;
 
 ## Command properties
 
