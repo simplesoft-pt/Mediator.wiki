@@ -1,6 +1,6 @@
 To be able to change state, this library has support for commands that are published into a single and required command handler using generic variance.
 
-## Interfaces
+## Components
 
 The following interfaces and abstract classes are used to implement the command pattern:
 * `ICommand` - interface that represents a command;
@@ -8,4 +8,26 @@ The following interfaces and abstract classes are used to implement the command 
 * `Command` - abstract class that implements the `ICommand` interface;
 * `Command<TResult>` - abstract class that implements the `ICommand<TResult>` interface;
 * `ICommandHandler<TCommand>` - interface that will handle asynchronously a `TCommand` instance extending from `ICommand`;
-* `ICommandHandler<TCommand,TResult>` - interface that will handle asynchronously a `TCommand` instance extending from `ICommand<TResult>`, returning a given operation result;
+* `ICommandHandler<TCommand,TResult>` - interface that will handle asynchronously a `TCommand` instance extending from `ICommand<TResult>` and returning a given operation result;
+
+## Command properties
+
+The following properties are included in the command interfaces:
+* `Id` - required unique identifier for each command. It may be used to detect command duplication or just for audit purposes. The abstract classes will assign a `Guid.NewGuid()` value;
+* `CreatedOn` - required date and time in which the command was created. The abstract classes will assign a `DateTimeOffset.Now` value;
+* `CreatedBy` - a string identifier for the user who created the command;
+
+## Creating a command
+
+To create a command just implement the `ICommand` or `ICommand<TResult>` interfaces or corresponding abstract classes:
+
+```csharp
+public class CreateUserCommand<Guid> : Command<Guid>, ICommand<Guid> {
+  public string Email { get; set; }
+  public string Password { get; set; }
+}
+
+public class DeleteUserCommand : Command, ICommand {
+  public Guid UserId { get; set; }
+}
+```
