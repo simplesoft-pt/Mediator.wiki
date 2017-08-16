@@ -26,36 +26,14 @@ This library is compatible with the folowing frameworks:
 * .NET Standard 1.1;
 * .NET Core 5.0
 
-## Usage
-Documentation is available via [wiki](https://github.com/simplesoft-pt/Mediator/wiki) or you can check the [working](https://github.com/simplesoft-pt/Mediator/tree/master/work/) examples or [test](https://github.com/simplesoft-pt/Mediator/tree/master/test) code.
+## Documentation
+Check the rest of the documentation for more details:
+* [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Commands);
+* [Events](https://github.com/simplesoft-pt/Mediator/wiki/Events);
 
-Here is an example of a command handler that also sends some events:
-```csharp
-public class CreateUserCommand : Command {
-  public string Email { get; set; }
-  public string Password { get; set; }
-}
+## Examples
+To check running code:
+* [Working examples](https://github.com/simplesoft-pt/Mediator/tree/master/work/);
+* [Unit tests](https://github.com/simplesoft-pt/Mediator/tree/master/test/);
 
-public class UserCreatedEvent : Event {
-  public Guid UserId { get; set; }
-}
 
-public class UsersCommandHandler : ICommandHandler<CreateUserCommand> {
-  
-  private readonly IMediator _mediator;
-  
-  public UsersCommandHandler(IMediator mediator) {
-    _mediator = mediator;
-  }
-  
-  public async Task HandleAsync(CreateUserCommand cmd, CancellationToken ct){
-    var userId = Guid.NewGuid();
-    
-    // try add the user to some store
-    
-    await _mediator.BroadcastAsync(new UserCreatedEvent {
-      UserId = userId
-    }, ct);
-  }
-}
-```
