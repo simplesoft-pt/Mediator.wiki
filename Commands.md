@@ -13,8 +13,8 @@ The following interfaces and abstract classes are used to implement the command 
 ## Command properties
 
 The following properties are included in the command interfaces:
-* `Id` - required unique identifier for each command. It may be used to detect command duplication or just for audit purposes. The abstract classes will assign a `Guid.NewGuid()` value;
-* `CreatedOn` - required date and time in which the command was created. The abstract classes will assign a `DateTimeOffset.Now` value;
+* `Id` - required unique identifier for each command. It may be used to detect command duplication or just for audit purposes. The abstract command classes will assign a `Guid.NewGuid()` value;
+* `CreatedOn` - required date and time in which the command was created. The abstract command classes will assign a `DateTimeOffset.Now` value;
 * `CreatedBy` - a string identifier for the user who created the command;
 
 ## Creating a command
@@ -48,4 +48,18 @@ public class UserCommandHandler : ICommandHandler<CreateUserCommand,Guid>, IComm
     // delete the user
   }
 }
+```
+
+## Publishing a command
+
+To publish a command, you only need the mediator instance and use the `PublishAsync` methods:
+
+```csharp
+var userId = await _mediator.PublishAsync<CreateUserCommand,Guid>(new CreateUserCommand {
+  Email = "someone@domain.com",
+  Password = "123456"
+}, ct);
+await _mediator.PublishAsync<DeleteUserCommand>(new DeleteUserCommand {
+  UserId = userId
+}, ct);
 ```
