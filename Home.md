@@ -30,6 +30,9 @@ This library is compatible with the folowing frameworks:
 Check the rest of the documentation for more details:
 * [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Commands);
 * [Events](https://github.com/simplesoft-pt/Mediator/wiki/Events);
+* [Middleware](https://github.com/simplesoft-pt/Mediator/wiki/Middleware);
+* [Mediator](https://github.com/simplesoft-pt/Mediator/wiki/Mediator);
+* [Dependency-Injection](https://github.com/simplesoft-pt/Mediator/wiki/Dependency-Injection);
 
 ## Examples
 To check running code:
