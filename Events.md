@@ -3,16 +3,22 @@ To be able to notify state change, this library has support for events that are 
 ## Components
 
 The following interfaces and abstract classes are used to implement the event pattern:
-* `IEvent` - interface that represents an event;
-* `Event` - abstract class that implements the `IEvent` interface;
-* `IEventHandler<TEvent>` - interface that will handle asynchronously a `TEvent` instance extending from `IEvent`;
+
+| Interface/Class | Description |
+| --- | --- |
+| `IEvent` | interface that represents an event |
+| `Event` | abstract class that implements the `IEvent` interface |
+| `IEventHandler<TEvent>` | interface that will handle asynchronously a `TEvent` instance extending from `IEvent` |
 
 ## Event properties
 
 The following properties are included in the event interfaces:
-* `Id` - required unique identifier for each event. It may be used to detect event duplication or just for audit purposes. The abstract event class will assign a `Guid.NewGuid()` value;
-* `CreatedOn` - required date and time in which the event was created. The abstract event class will assign a `DateTimeOffset.Now` value;
-* `CreatedBy` - a string identifier for the user who created the event;
+
+| Property | Description |
+| --- | --- |
+| `Id` | required unique identifier for each event. It may be used to detect event duplication or just for audit purposes. The abstract event class will assign a `Guid.NewGuid()` value |
+| `CreatedOn` | required date and time in which the event was created. The abstract event class will assign a `DateTimeOffset.Now` value |
+| `CreatedBy` | a string identifier for the user who created the event |
 
 ## Creating an event
 
