@@ -18,7 +18,7 @@ The following interfaces and abstract classes are used to implement the command 
 
 The following properties are included in the command interfaces:
 
-| Name | Description |
+| Property | Description |
 | --- | --- |
 | `Id` | required unique identifier for each command. It may be used to detect command duplication or just for audit purposes. The abstract command classes will assign a `Guid.NewGuid()` value |
 | `CreatedOn` | required date and time in which the command was created. The abstract command classes will assign a `DateTimeOffset.Now` value |
