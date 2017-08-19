@@ -3,20 +3,26 @@ To be able to change state, this library has support for commands that are publi
 ## Components
 
 The following interfaces and abstract classes are used to implement the command pattern:
-* `ICommand` - interface that represents a command;
-* `ICommand<TResult>` - interface that represents a command that will have an operation result;
-* `Command` - abstract class that implements the `ICommand` interface;
-* `Command<TResult>` - abstract class that implements the `ICommand<TResult>` interface;
-* `ICommandHandler<TCommand>` - interface that will handle asynchronously a `TCommand` instance extending from `ICommand`;
-* `ICommandHandler<TCommand,TResult>` - interface that will handle asynchronously a `TCommand` instance extending from `ICommand<TResult>` and returning a given operation result;
-* `CommandHandlerNotFoundException` - exception thrown if no handler is found by the mediator when publishing a command;
+
+| Interface/Class | Description |
+| --- | --- |
+| `ICommand` | interface that represents a command |
+| `ICommand<TResult>` | interface that represents a command that will have an operation result |
+| `Command` | abstract class that implements the `ICommand` interface |
+| `Command<TResult>` | abstract class that implements the `ICommand<TResult>` interface |
+| `ICommandHandler<TCommand>` | interface that will handle asynchronously a `TCommand` instance extending from `ICommand` |
+| `ICommandHandler<TCommand,TResult>` | interface that will handle asynchronously a `TCommand` instance extending from `ICommand<TResult>` and returning a given operation result |
+| `CommandHandlerNotFoundException` | exception thrown if no handler is found by the mediator when publishing a command |
 
 ## Command properties
 
 The following properties are included in the command interfaces:
-* `Id` - required unique identifier for each command. It may be used to detect command duplication or just for audit purposes. The abstract command classes will assign a `Guid.NewGuid()` value;
-* `CreatedOn` - required date and time in which the command was created. The abstract command classes will assign a `DateTimeOffset.Now` value;
-* `CreatedBy` - a string identifier for the user who created the command;
+
+| Name | Description |
+| --- | --- |
+| `Id` | required unique identifier for each command. It may be used to detect command duplication or just for audit purposes. The abstract command classes will assign a `Guid.NewGuid()` value |
+| `CreatedOn` | required date and time in which the command was created. The abstract command classes will assign a `DateTimeOffset.Now` value |
+| `CreatedBy` | a string identifier for the user who created the command |
 
 ## Creating a command
 
