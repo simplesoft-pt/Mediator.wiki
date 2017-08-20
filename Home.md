@@ -1,32 +1,36 @@
 # Mediator
-Small .NET library that helps with the implementation of mediator pattern.
+Small .NET library that helps with the implementation of mediator pattern for commands, events and queries.
 
-Using a mediator instance, publish commands and broadcast events to their respective generic handlers.
+Using a mediator instance, publish commands, broadcast events and fetch queries from their respective generic handlers.
 
 ## Installation
 The library is available via [NuGet](https://www.nuget.org/packages?q=SimpleSoft.Mediator) packages:
 
-| NuGet | Description |
-| --- | --- |
-| [SimpleSoft.Mediator.Abstractions](https://www.nuget.org/packages/SimpleSoft.Mediator.Abstractions/) | interfaces and abstract implementations for commands, events, handlers, middleware and mediator |
-| [SimpleSoft.Mediator](https://www.nuget.org/packages/SimpleSoft.Mediator/) | implementation of the mediator pattern. Typically is only known by the main project (eg. dependency injection container) |
+| NuGet | Description | Version |
+| --- | --- | --- |
+| [SimpleSoft.Mediator.Abstractions](https://www.nuget.org/packages/simplesoft.mediator.abstractions) | interfaces and abstract implementations (commands, events, queries, mediator, ...) | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.abstractions.svg)](https://www.nuget.org/packages/simplesoft.mediator.abstractions) |
+| [SimpleSoft.Mediator](https://www.nuget.org/packages/simplesoft.mediator) | library implementation typically is only known by the main project (eg. dependency injection container) | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.svg)](https://www.nuget.org/packages/simplesoft.mediator) |
+| [SimpleSoft.Mediator.Extensions.Logging](https://www.nuget.org/packages/simplesoft.mediator.extensions.logging) | implementation wrappers that support logging using `Microsoft.Extensions.Logging` interfaces | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.extensions.logging.svg)](https://www.nuget.org/packages/simplesoft.mediator.extensions.logging) |
 
 ### Package Manager
 ```powershell
 Install-Package SimpleSoft.Mediator.Abstractions
 Install-Package SimpleSoft.Mediator
+Install-Package SimpleSoft.Mediator.Extensions.Logging
 ```
 
 ### .NET CLI
 ```powershell
 dotnet add package SimpleSoft.Mediator.Abstractions
 dotnet add package SimpleSoft.Mediator
+dotnet add package SimpleSoft.Mediator.Extensions.Logging
 ```
 ## Compatibility
 This library is compatible with the folowing frameworks:
 
+* .NET Framework 4.0;
 * .NET Framework 4.5;
-* .NET Standard 1.1;
+* .NET Standard 1.0;
 * .NET Core 5.0
 
 ## Documentation
