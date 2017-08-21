@@ -1,4 +1,4 @@
-To be able to change state, this library has support for commands that are published into a single and required command handler using generic variance.
+To be able to change application state, this library has support for commands that are published into a single and required command handler using generic variance.
 
 ## Components
 
