@@ -16,7 +16,7 @@ The following interfaces and abstract classes are used to implement middleware i
 
 ## Commands
 
-The interception of commands is made using the interface `ICommandMiddleware` and the order by which they are run is the same as the returned by the method `IMediatorFactory.BuildCommandMiddlewares()`.
+The interception of commands is made using the interface `ICommandMiddleware` and the order by which they are run is the same as the collection returned by the method `IMediatorFactory.BuildCommandMiddlewares()`.
 
 ### Methods
 
