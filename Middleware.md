@@ -96,7 +96,7 @@ The method has the following parameters:
 
 ### Example
 
-Lets imagine there was a requirement to log the _JSON_ of every broadcast event. A possible implementation could be the following:
+Lets imagine there was a requirement to log the _JSON_ of every event being broadcast. A possible implementation could be the following:
 
 ```csharp
 public class LoggingMiddleware : IEventMiddleware {
