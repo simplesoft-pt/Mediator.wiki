@@ -1,6 +1,11 @@
 To enable the interception of commands, events and queries, the mediator supports specialized middleware classes, that will behave like a pipeline, passing the entity as a parameter to the next delegate, until it reaches the handler(s). At any time the middleware can change the mediator flow, by making a short-circuit, throw or ignore exceptions or even change the handler result, if applied.
 
-The same behavior could be achieved using the decorator pattern over each handler, but that would require the support by the dependency injection provider or each handler extending from some base class.
+Explanation per type:
+* [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#commands)
+* [Events](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#events)
+* [Queries](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#queries)
+
+_Remarks:_ The same behavior could be achieved using the decorator pattern over each handler, but that would require the support by the dependency injection provider or each handler extending from some base class. Having the direct support from the library just gives more control and removes this limitations.
 
 ## Components
 
