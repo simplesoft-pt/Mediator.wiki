@@ -115,3 +115,52 @@ public class LoggingMiddleware : IEventMiddleware {
   }
 }
 ```
+
+## Queries
+
+The interception of queries is made using the interface `IQueryMiddleware` and the order by which they are run is the same as the collection returned by the method `IMediatorFactory.BuildQueryMiddlewares()`.
+
+### Methods
+
+The interface `IQueryMiddleware` has the following method:
+
+| Method | Description |
+| --- | --- |
+| `OnQueryAsync<TQuery,TResult>` | invoked when the mediator wants to fetch some query data. It must return the query result |
+
+### Parameters
+
+Each method has the following parameters:
+
+| Parameter | Description |
+| --- | --- |
+| `QueryMiddlewareDelegate` | delegate with the next pipeline action, that will either be the next `IQueryMiddleware` or invoking the `IQueryHandler`. It must be invoked by the middleware, otherwise a flow short-circuit will happen |
+| `TQuery` | the query which data must be fetched by the mediator and will eventually be received by the handler |
+| `CancellationToken` | the cancellation token that should be used to cancel the async execution |
+
+### Example
+
+Lets imagine there was a requirement to log the _JSON_ of every published query and its result. A possible implementation could be the following:
+
+```csharp
+public class LoggingMiddleware : IQueryMiddleware {
+  private readonly ILogger<LoggingMiddleware> _logger;
+
+  public LoggingMiddleware(ILogger<LoggingMiddleware> logger) {
+    _logger = logger;
+  }
+
+  public async Task<TResult> OnQueryAsync<TQuery, TResult>(QueryMiddlewareDelegate<TQuery, TResult> next, TQuery query, CancellationToken ct) {
+    if(_logger.IsEnabled(LogLevel.Debug)) {
+      _logger.LogDebug("Query data: {queryData}", JsonConvert.SerializeObject(query));
+    }
+
+    var result = await next(query, ct).ConfigureAwait(false);
+
+    if(_logger.IsEnabled(LogLevel.Debug)) {
+      _logger.LogDebug("Query result: {queryResult}", JsonConvert.SerializeObject(result));
+    }
+    return result;
+  }
+}
+```
