@@ -50,7 +50,7 @@ public class LoggingMiddleware : ICommandMiddleware {
   }
 
   public async Task OnCommandAsync<TCommand>(CommandMiddlewareDelegate<TCommand> next, TCommand cmd, CancellationToken ct) {
-    if(_logger.IsEnabled()) {
+    if(_logger.IsEnabled(LogLevel.Debug)) {
       _logger.LogDebug("Command data: {commandData}", JsonConvert.SerializeObject(cmd));
     }
 
@@ -58,13 +58,13 @@ public class LoggingMiddleware : ICommandMiddleware {
   }
 
   public async Task<TResult> OnCommandAsync<TCommand, TResult>(CommandMiddlewareDelegate<TCommand, TResult> next, TCommand cmd, CancellationToken ct) {
-    if(_logger.IsEnabled()) {
+    if(_logger.IsEnabled(LogLevel.Debug)) {
       _logger.LogDebug("Command data: {commandData}", JsonConvert.SerializeObject(cmd));
     }
 
     var result = await next(cmd, ct).ConfigureAwait(false);
 
-    if(_logger.IsEnabled()) {
+    if(_logger.IsEnabled(LogLevel.Debug)) {
       _logger.LogDebug("Command result: {commandResult}", JsonConvert.SerializeObject(result));
     }
     return result;
