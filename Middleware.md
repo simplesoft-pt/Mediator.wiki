@@ -33,9 +33,9 @@ Each method has the following parameters:
 
 | Parameter | Description |
 | --- | --- |
-| `CommandMiddlewareDelegate next` | delegate with the next pipeline action, that will either be the next `ICommandMiddleware` or invoking the `ICommandHandler`. It must be invoked by the middleware, otherwise a flow short-circuit will happen |
-| `TCommand cmd` | the command that was published into the mediator and will eventually be received by the handler |
-| `CancellationToken ct` | the cancellation token that should be used to cancel the async execution |
+| `CommandMiddlewareDelegate` | delegate with the next pipeline action, that will either be the next `ICommandMiddleware` or invoking the `ICommandHandler`. It must be invoked by the middleware, otherwise a flow short-circuit will happen |
+| `TCommand` | the command that was published into the mediator and will eventually be received by the handler |
+| `CancellationToken` | the cancellation token that should be used to cancel the async execution |
 
 ### Example
 
@@ -86,13 +86,13 @@ The interface `IEventMiddleware` has the following method:
 
 ### Parameters
 
-Each method has the following parameters:
+The method has the following parameters:
 
 | Parameter | Description |
 | --- | --- |
-| `EventMiddlewareDelegate next` | delegate with the next pipeline action, that will either be the next `IEventMiddleware` or invoking the collection of all known `IEventHandler` for the event type. It must be invoked by the middleware, otherwise a flow short-circuit will happen |
-| `TEvent evt` | the event that must be broadcast by the mediator and will eventually be received by the handlers |
-| `CancellationToken ct` | the cancellation token that should be used to cancel the async execution |
+| `EventMiddlewareDelegate` | delegate with the next pipeline action, that will either be the next `IEventMiddleware` or invoking the collection of all known `IEventHandler` for the event type. It must be invoked by the middleware, otherwise a flow short-circuit will happen |
+| `TEvent` | the event that must be broadcast by the mediator and will eventually be received by the handlers |
+| `CancellationToken` | the cancellation token that should be used to cancel the async execution |
 
 ### Example
 
