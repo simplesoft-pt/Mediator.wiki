@@ -14,3 +14,60 @@ The following interfaces and abstract classes are used to implement middleware i
 | `IMiddleware` | interface used to aggregate all interception possibilities by implementing all the other interfaces |
 | `Middleware` | abstract class implementing `IMiddleware` and exposing everything as virtual methods |
 
+## Commands
+
+The interception of commands is made using the interface `ICommandMiddleware` and the order by which they are run is the same as the returned by the method `IMediatorFactory.BuildCommandMiddlewares()`.
+
+### Methods
+
+The interface `ICommandMiddleware` has the following methods:
+
+| Method | Description |
+| --- | --- |
+| `OnCommandAsync<TCommand>` | invoked when a command without result is published into the mediator |
+| `OnCommandAsync<TCommand,TResult>` | invoked when a command that has a result is published into the mediator. It must return the publish result |
+
+### Parameters
+
+Each method has the following parameters:
+
+| Parameter | Description |
+| --- | --- |
+| `CommandMiddlewareDelegate next` | delegate with the next pipeline action, that will either be the next `ICommandMiddleware` or invoking the `ICommandHandler`. It must be invoked by the middleware, otherwise a flow short-circuit will happen |
+| `TCommand cmd` | the command that was published into the mediator and will eventually be received by the handler |
+| `CancellationToken ct` | the cancellation token that should be used to cancel the async execution |
+
+### Example
+
+Lets imagine there was a requirement to log the _JSON_ of every published command and result, if applied. A possible implementation could be the following:
+
+```csharp
+public class LoggingMiddleware : ICommandMiddleware {
+  private readonly ILogger<LoggingMiddleware> _logger;
+
+  public LoggingMiddleware(ILogger<LoggingMiddleware> logger) {
+    _logger = logger;
+  }
+
+  public async Task OnCommandAsync<TCommand>(CommandMiddlewareDelegate<TCommand> next, TCommand cmd, CancellationToken ct) {
+    if(_logger.IsEnabled()) {
+      _logger.LogDebug("Command data: {commandData}", JsonConvert.SerializeObject(cmd));
+    }
+
+    await next(cmd, ct).ConfigureAwait(false);
+  }
+
+  public async Task<TResult> OnCommandAsync<TCommand, TResult>(CommandMiddlewareDelegate<TCommand, TResult> next, TCommand cmd, CancellationToken ct) {
+    if(_logger.IsEnabled()) {
+      _logger.LogDebug("Command data: {commandData}", JsonConvert.SerializeObject(cmd));
+    }
+
+    var result = await next(cmd, ct).ConfigureAwait(false);
+
+    if(_logger.IsEnabled()) {
+      _logger.LogDebug("Command result: {commandResult}", JsonConvert.SerializeObject(result));
+    }
+    return result;
+  }
+}
+```
