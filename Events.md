@@ -1,4 +1,4 @@
-To be able to notify state change, this library has support for events that are broadcast into all event handlers using generic variance.
+To be able to notify application state change, this library has support for events that are broadcast into all event handlers using generic variance.
 
 ## Components
 
