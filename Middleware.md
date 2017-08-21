@@ -71,3 +71,47 @@ public class LoggingMiddleware : ICommandMiddleware {
   }
 }
 ```
+
+## Events
+
+The interception of events is made using the interface `IEventMiddleware` and the order by which they are run is the same as the collection returned by the method `IMediatorFactory.BuildEventMiddlewares()`.
+
+### Methods
+
+The interface `IEventMiddleware` has the following method:
+
+| Method | Description |
+| --- | --- |
+| `OnEventAsync<TEvent>` | invoked when an event should be broadcast by the mediator |
+
+### Parameters
+
+Each method has the following parameters:
+
+| Parameter | Description |
+| --- | --- |
+| `EventMiddlewareDelegate next` | delegate with the next pipeline action, that will either be the next `IEventMiddleware` or invoking the collection of all known `IEventHandler` for the event type. It must be invoked by the middleware, otherwise a flow short-circuit will happen |
+| `TEvent evt` | the event that must be broadcast by the mediator and will eventually be received by the handlers |
+| `CancellationToken ct` | the cancellation token that should be used to cancel the async execution |
+
+### Example
+
+Lets imagine there was a requirement to log the _JSON_ of every broadcast event. A possible implementation could be the following:
+
+```csharp
+public class LoggingMiddleware : IEventMiddleware {
+  private readonly ILogger<LoggingMiddleware> _logger;
+
+  public LoggingMiddleware(ILogger<LoggingMiddleware> logger) {
+    _logger = logger;
+  }
+
+  public async Task OnEventAsync<TEvent>(EventMiddlewareDelegate<TEvent> next, TEvent evt, CancellationToken ct) {
+    if(_logger.IsEnabled(LogLevel.Debug)) {
+      _logger.LogDebug("Event data: {eventData}", JsonConvert.SerializeObject(evt));
+    }
+
+    await next(evt, ct).ConfigureAwait(false);
+  }
+}
+```
