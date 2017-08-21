@@ -35,11 +35,11 @@ This library is compatible with the folowing frameworks:
 
 ## Documentation
 Check the rest of the documentation for more details:
+* [Mediator](https://github.com/simplesoft-pt/Mediator/wiki/Mediator);
 * [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Commands);
 * [Events](https://github.com/simplesoft-pt/Mediator/wiki/Events);
 * [Queries](https://github.com/simplesoft-pt/Mediator/wiki/Queries);
 * [Middleware](https://github.com/simplesoft-pt/Mediator/wiki/Middleware);
-* [Mediator](https://github.com/simplesoft-pt/Mediator/wiki/Mediator);
 * [Dependency Injection](https://github.com/simplesoft-pt/Mediator/wiki/Dependency-Injection);
 
 ## Examples
