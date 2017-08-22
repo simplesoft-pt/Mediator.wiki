@@ -46,6 +46,17 @@ private static IServiceCollection AddMediator(this IServiceCollection services)
         .AddSingleton<IMediatorFactory, DelegateMediatorFactory>()
         .AddSingleton<IMediator, Mediator>();
 
+    services
+        .AddSingleton<LoggingMiddleware>()
+        .AddSingleton<ICommandMiddleware>(s => s.GetRequiredService<LoggingMiddleware>())
+        .AddSingleton<IEventMiddleware>(s => s.GetRequiredService<LoggingMiddleware>())
+        .AddSingleton<IQueryMiddleware>(s => s.GetRequiredService<LoggingMiddleware>())
+        .AddScoped<ICommandMiddleware, TransactionCommandMiddleware>();
+
+    services
+        .AddSingleton<IQueryHandler<ConfigurationsQuery, Configurations>, ConfigurationsQueryHandler>()
+        .AddSingleton<ICommandHandler<CreateUserCommand>, CreateUserCommandHandler>();
+
     return services;
 }
 ```
