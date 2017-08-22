@@ -18,7 +18,7 @@ To publish commands into their handlers, the mediator offers the following metho
 | Method | Description |
 | --- | --- |
 | `PublishAsync<TCommand>` | publishes an `ICommand` into its `ICommandHandler<TCommand>`. If the handler is not found, an `CommandHandlerNotFoundException` will be thrown |
-| `PublishAsync<TCommand,TResult>` | publishes an `ICommand<TResult>` into its `ICommandHandler<TCommand,TResult>` and returns the action result. If the handler is not found, an `CommandHandlerNotFoundException` will be thrown |
+| `PublishAsync<TCommand,TResult>` | publishes an `ICommand<TResult>` into its `ICommandHandler<TCommand,TResult>` and returns the action result. If the handler is not found, a `CommandHandlerNotFoundException` will be thrown |
 
 Refer to the [command wiki](https://github.com/simplesoft-pt/Mediator/wiki/Commands) for more implementation details about commands and command handlers.
 
@@ -49,9 +49,31 @@ Refer to the [event wiki](https://github.com/simplesoft-pt/Mediator/wiki/Events)
 The mediator has a support for event middleware, which work as a flow pipeline when an event is broadcast, as shown by the following diagram:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-events.png" alt="event lifecycle" width="192">
+  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-events.png" alt="event lifecycle" width="288">
 </p>
 
 When an event is broadcast, the mediator will invoke all available instances of `IEventMiddleware` and then invoke the collection of handlers.
 
 To know more details about how to intercept events, please refer to the [event middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#events).
+
+## Queries
+
+To fetch query data from their handlers, the mediator offers the following methods:
+
+| Method | Description |
+| --- | --- |
+| `FetchAsync<TQuery,TResult>` | fetches an `IQuery<TResult>` data from its `IQueryHandler<TQuery,TResult>` and returns the result. If the handler is not found, a `QueryHandlerNotFoundException` will be thrown |
+
+Refer to the [query wiki](https://github.com/simplesoft-pt/Mediator/wiki/Queries) for more implementation details about queries and query handlers.
+
+### Query Lifecycle
+
+The mediator has a support for query middleware, which work as a flow pipeline when a query is fetched, as shown by the following diagram:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-queries.png" alt="query lifecycle" width="144">
+</p>
+
+When a query is fetched, the mediator will invoke all available instances of `IQueryMiddleware` and then invoke the handler.
+
+To know more details about how to intercept queries, please refer to the [query middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#queries).
