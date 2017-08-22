@@ -1,5 +1,10 @@
 Represented by the `IMediator` interface, this is the central component of this library. It adds support for publishing commands, to broadcast events and to fetch query data while keeping your services completely decoupled. It also offers a middleware pipeline for adding transversal behavior.
 
+Explanation per type:
+* [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Mediator#commands)
+* [Events](https://github.com/simplesoft-pt/Mediator/wiki/Mediator#events)
+* [Queries](https://github.com/simplesoft-pt/Mediator/wiki/Mediator#queries)
+
 ## Components
 
 The following interfaces and classes are used to implement the mediator:
