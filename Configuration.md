@@ -6,11 +6,29 @@ Because your business code probably only needs to know the mediator interfaces o
 
 ## Service configuration
 
-The services can be configured in the following way, if using the provided implementations:
+Using the provided implementations, the services can be configured into the container in the following way:
 
-| Service | Lifetime | 
-| --- | --- |
-| `IMediator` | Singleton | 
-| `IMediatorFactory` | Singleton | 
+| Service | Implementation | Lifetime | 
+| --- | --- | --- |
+| `IMediator` | `Mediator` | Singleton |
+| `IMediatorFactory` | `DelegateMediatorFactory` | Singleton |
+| `DelegateMediatorFactory.Service` | `DelegateMediatorFactory.Service` | Singleton |
+| `DelegateMediatorFactory.ServiceCollection` | `DelegateMediatorFactory.ServiceCollection` | Singleton |
+
+### Handlers lifetime
+
+Every time the mediator needs a given handler or collection of handlers, it gets it from the `IMediatorFactory` and doesn't cache the instances. If you are using the delegate factory, they will be resolved using the handler interfaces (eg. `IEventHandler<SomeEvent>`, `IQueryHandler<SomeQuery>`). This decision was made so you can use lifetime that bests suits your needs. Typically it should range from `Scoped` or `Transient`. Examples:
+
+* _ConfigurationsQueryHandler_ - assuming your configurations can be cached in memory, this could be a `Singleton`;
+* _CreateUserCommandHandler_ - assuming you want to create the user in a database, to make it easier to manage the connection, this may be `Scoped` or `Transient`;
+
+### Middleware lifetime
+
+Just like the handlers, the middleware collection is also resolved every time they are needed from the `IMediatorFactory`.If you are using the delegate factory, they will be resolved using the middleware interfaces (`ICommandMiddleware`, `IQueryMiddleware` or `IEventMiddleware`). Here are some examples:
+
+* _LoggingMiddleware_ - assuming it only does is logging commands, events and queries, this could be a `Singleton`;
+* _TransactionCommandMiddleware_ - assuming you want a transaction per request, this is probably a `Scoped` instance;
+
+
 
 
