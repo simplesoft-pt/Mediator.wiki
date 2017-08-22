@@ -29,6 +29,25 @@ Just like the handlers, the middleware collection is also resolved every time th
 * _LoggingMiddleware_ - assuming it only does is logging commands, events and queries, this could be a `Singleton`;
 * _TransactionCommandMiddleware_ - assuming you want a transaction per request, this is probably a `Scoped` instance;
 
+## Examples
 
+Here are some example configurations using known dependency containers.
+
+### Microsoft.Extensions.DependencyInjection
+
+Assuming the usage of `DelegateMediatorFactory`, here is a configuration example. A custom `IMediatorFactory` could also be used that would directly resolve from the service provider, instead of using the delegates.
+
+```csharp
+private static IServiceCollection AddMediator(this IServiceCollection services)
+{
+    services
+        .AddSingleton<DelegateMediatorFactory.Service>(s => s.GetService)
+        .AddSingleton<DelegateMediatorFactory.ServiceCollection>(s => s.GetServices)
+        .AddSingleton<IMediatorFactory, DelegateMediatorFactory>()
+        .AddSingleton<IMediator, Mediator>();
+
+    return services;
+}
+```
 
 
