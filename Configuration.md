@@ -46,6 +46,7 @@ private static IServiceCollection AddMediator(this IServiceCollection services)
         .AddSingleton<IMediatorFactory, DelegateMediatorFactory>()
         .AddSingleton<IMediator, Mediator>();
 
+    // register middleware by their base interfaces
     services
         .AddSingleton<LoggingMiddleware>()
         .AddSingleton<ICommandMiddleware>(s => s.GetRequiredService<LoggingMiddleware>())
@@ -53,12 +54,14 @@ private static IServiceCollection AddMediator(this IServiceCollection services)
         .AddSingleton<IQueryMiddleware>(s => s.GetRequiredService<LoggingMiddleware>())
         .AddScoped<ICommandMiddleware, TransactionCommandMiddleware>();
 
+    // register handlers by their base interface
     services
         .AddSingleton<IQueryHandler<ConfigurationsQuery, Configurations>, ConfigurationsQueryHandler>()
-        .AddSingleton<ICommandHandler<CreateUserCommand>, CreateUserCommandHandler>();
+        .AddScoped<ICommandHandler<CreateUserCommand>, CreateUserCommandHandler>();
 
     return services;
 }
 ```
 
+_Remarks:_ to make it easier to register handlers and middleware, I recommend the usage of the library [Scrutor](https://www.nuget.org/packages/Scrutor/), which allows for assembly scan and even supports decorators.
 
