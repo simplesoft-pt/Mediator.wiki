@@ -49,7 +49,7 @@ Refer to the [event wiki](https://github.com/simplesoft-pt/Mediator/wiki/Events)
 The mediator has a support for event middleware, which work as a flow pipeline when an event is broadcast, as shown by the following diagram:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-events.png" alt="event lifecycle" width="144">
+  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-events.png" alt="event lifecycle" width="192">
 </p>
 
 When an event is broadcast, the mediator will invoke all available instances of `IEventMiddleware` and then invoke the collection of handlers.
