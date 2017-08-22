@@ -17,10 +17,10 @@ To publish commands into their handlers, the mediator offers the following metho
 
 | Method | Description |
 | --- | --- |
-| `PublishAsync<TCommand>` | publishes an `ICommand` into its handler. If the handler is not found, an `CommandHandlerNotFoundException` will be thrown |
-| `PublishAsync<TCommand,TResult>` | publishes an `ICommand<TResult>` into its handler, while returning the result. If the handler is not found, an `CommandHandlerNotFoundException` will be thrown |
+| `PublishAsync<TCommand>` | publishes an `ICommand` into its `ICommandHandler<TCommand>`. If the handler is not found, an `CommandHandlerNotFoundException` will be thrown |
+| `PublishAsync<TCommand,TResult>` | publishes an `ICommand<TResult>` into its `ICommandHandler<TCommand,TResult>` and returns the action result. If the handler is not found, an `CommandHandlerNotFoundException` will be thrown |
 
-Refer to the [command wiki](https://github.com/simplesoft-pt/Mediator/wiki/Commands) for more implementation details about commands and handlers.
+Refer to the [command wiki](https://github.com/simplesoft-pt/Mediator/wiki/Commands) for more implementation details about commands and command handlers.
 
 ### Command Lifecycle
 
@@ -33,3 +33,25 @@ The mediator has a support for command middleware, which work as a flow pipeline
 When a command is published, the mediator will invoke all available instances of `ICommandMiddleware` and then invoke the handler.
 
 To know more details about how to intercept commands, please refer to the [command middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#commands).
+
+## Events
+
+To broadcast events into their handlers, the mediator offers the following method:
+
+| Method | Description |
+| --- | --- |
+| `BroadcastAsync<TEvent>` | publishes an `IEvent` into a collection of `IEventHandler<TEvent>`. The handler collection may be empty, if no handlers for this event are known |
+
+Refer to the [event wiki](https://github.com/simplesoft-pt/Mediator/wiki/Events) for more implementation details about events and event handlers.
+
+### Event Lifecycle
+
+The mediator has a support for event middleware, which work as a flow pipeline when an event is broadcast, as shown by the following diagram:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-events.png" alt="event lifecycle" width="144">
+</p>
+
+When an event is broadcast, the mediator will invoke all available instances of `IEventMiddleware` and then invoke the collection of handlers.
+
+To know more details about how to intercept events, please refer to the [event middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#events).
