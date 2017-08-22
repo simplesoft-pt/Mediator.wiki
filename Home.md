@@ -40,7 +40,7 @@ Check the rest of the documentation for more details:
 * [Events](https://github.com/simplesoft-pt/Mediator/wiki/Events);
 * [Queries](https://github.com/simplesoft-pt/Mediator/wiki/Queries);
 * [Middleware](https://github.com/simplesoft-pt/Mediator/wiki/Middleware);
-* [Dependency Injection](https://github.com/simplesoft-pt/Mediator/wiki/Dependency-Injection);
+* [Configuration](https://github.com/simplesoft-pt/Mediator/wiki/Configuration);
 
 ## Examples
 Usage examples of the mediator:
