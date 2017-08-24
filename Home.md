@@ -9,21 +9,24 @@ The library is available via [NuGet](https://www.nuget.org/packages?q=SimpleSoft
 | NuGet | Description | Version |
 | --- | --- | --- |
 | [SimpleSoft.Mediator.Abstractions](https://www.nuget.org/packages/simplesoft.mediator.abstractions) | interfaces and abstract implementations (commands, events, queries, mediator, ...) | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.abstractions.svg)](https://www.nuget.org/packages/simplesoft.mediator.abstractions) |
-| [SimpleSoft.Mediator](https://www.nuget.org/packages/simplesoft.mediator) | library implementation typically is only known by the main project (eg. dependency injection container) | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.svg)](https://www.nuget.org/packages/simplesoft.mediator) |
-| [SimpleSoft.Mediator.Extensions.Logging](https://www.nuget.org/packages/simplesoft.mediator.extensions.logging) | implementation wrappers that support logging using `Microsoft.Extensions.Logging` interfaces | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.extensions.logging.svg)](https://www.nuget.org/packages/simplesoft.mediator.extensions.logging) |
+| [SimpleSoft.Mediator](https://www.nuget.org/packages/simplesoft.mediator) | library implementation that typically is only known by the main project (eg. dependency injection container) | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.svg)](https://www.nuget.org/packages/simplesoft.mediator) |
+| [SimpleSoft.Mediator.Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/simplesoft.mediator.microsoft.extensions.dependencyinjection) | specialized methods and classes for the container `Microsoft.Extensions.DependencyInjection` | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.microsoft.extensions.dependencyinjection.svg)](https://www.nuget.org/packages/simplesoft.mediator.microsoft.extensions.dependencyinjection) |
+| [SimpleSoft.Mediator.Microsoft.Extensions.Logging](https://www.nuget.org/packages/simplesoft.mediator.microsoft.extensions.logging) | implementation wrappers that support logging using `Microsoft.Extensions.Logging` interfaces | [![NuGet](https://img.shields.io/nuget/vpre/simplesoft.mediator.microsoft.extensions.logging.svg)](https://www.nuget.org/packages/simplesoft.mediator.microsoft.extensions.logging) |
 
 ### Package Manager
 ```powershell
 Install-Package SimpleSoft.Mediator.Abstractions
 Install-Package SimpleSoft.Mediator
-Install-Package SimpleSoft.Mediator.Extensions.Logging
+Install-Package SimpleSoft.Mediator.Microsoft.Extensions.DependencyInjection
+Install-Package SimpleSoft.Mediator.Microsoft.Extensions.Logging
 ```
 
 ### .NET CLI
 ```powershell
 dotnet add package SimpleSoft.Mediator.Abstractions
 dotnet add package SimpleSoft.Mediator
-dotnet add package SimpleSoft.Mediator.Extensions.Logging
+dotnet add package SimpleSoft.Mediator.Microsoft.Extensions.DependencyInjection
+dotnet add package SimpleSoft.Mediator.Microsoft.Extensions.Logging
 ```
 ## Compatibility
 This library is compatible with the folowing frameworks:
