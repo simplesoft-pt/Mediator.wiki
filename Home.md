@@ -3,6 +3,16 @@ Small .NET library that helps with the implementation of mediator pattern for co
 
 Using a mediator instance, publish commands, broadcast events and fetch queries from their respective generic handlers.
 
+## Documentation
+Check the rest of the documentation for more details:
+* [Mediator](https://github.com/simplesoft-pt/Mediator/wiki/Mediator) - mediator concepts and how to use it;
+* [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Commands) - commands, command handlers and how publish works;
+* [Events](https://github.com/simplesoft-pt/Mediator/wiki/Events) - events, event handlers and how broadcast works;
+* [Queries](https://github.com/simplesoft-pt/Mediator/wiki/Queries) - queries, query handlers and how fetch works;
+* [Middleware](https://github.com/simplesoft-pt/Mediator/wiki/Middleware) - explanation about the command, event and query pipeline;
+* [Configuration](https://github.com/simplesoft-pt/Mediator/wiki/Configuration) (and Dependency Injection) - how can every instance be configured in a dependency injection container;
+* [Logging](https://github.com/simplesoft-pt/Mediator/wiki/Logging) - how to enable mediator logging via wrappers or middleware;
+
 ## Installation
 The library is available via [NuGet](https://www.nuget.org/packages?q=SimpleSoft.Mediator) packages:
 
@@ -35,16 +45,6 @@ This library is compatible with the folowing frameworks:
 * .NET Framework 4.5;
 * .NET Standard 1.0;
 * .NET Core 5.0
-
-## Documentation
-Check the rest of the documentation for more details:
-* [Mediator](https://github.com/simplesoft-pt/Mediator/wiki/Mediator);
-* [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Commands);
-* [Events](https://github.com/simplesoft-pt/Mediator/wiki/Events);
-* [Queries](https://github.com/simplesoft-pt/Mediator/wiki/Queries);
-* [Middleware](https://github.com/simplesoft-pt/Mediator/wiki/Middleware);
-* [Configuration](https://github.com/simplesoft-pt/Mediator/wiki/Configuration) (and Dependency Injection);
-* [Logging](https://github.com/simplesoft-pt/Mediator/wiki/Logging);
 
 ## Examples
 Usage examples of the mediator:
