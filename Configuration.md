@@ -72,10 +72,9 @@ Because this is the new Microsoft facade for dependency injection libraries that
 ```csharp
 private static IServiceCollection ConfigureMediator(this IServiceCollection services)
 {
-    services
-        .AddMediator(options => {
-            // here you can change the factory functions or lifetimes to use
-        });
+    services.AddMediator(options => {
+        // here you can change the factory functions or lifetimes to use
+    });
 
     // register middleware by their base interfaces
     services
