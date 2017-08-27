@@ -10,7 +10,7 @@ Check the rest of the documentation for more details:
 * [Events](https://github.com/simplesoft-pt/Mediator/wiki/Events) - events, event handlers and how broadcast works;
 * [Queries](https://github.com/simplesoft-pt/Mediator/wiki/Queries) - queries, query handlers and how fetch works;
 * [Middleware](https://github.com/simplesoft-pt/Mediator/wiki/Middleware) - explanation about the command, event and query pipeline;
-* [Configuration](https://github.com/simplesoft-pt/Mediator/wiki/Configuration) (and Dependency Injection) - how can every instance be configured in a dependency injection container;
+* [Configuration](https://github.com/simplesoft-pt/Mediator/wiki/Configuration) (and Dependency Injection) - how core instances behave and how can they be configured in a dependency injection container;
 * [Logging](https://github.com/simplesoft-pt/Mediator/wiki/Logging) - how to enable mediator logging via wrappers or middleware;
 
 ## Installation
