@@ -38,7 +38,7 @@ Here are some example configurations using known dependency containers.
 Assuming the usage of `DelegateMediatorFactory`, here is a configuration example. A custom `IMediatorFactory` could also be used that would directly resolve from the service provider, instead of using the delegates.
 
 ```csharp
-private static IServiceCollection AddMediator(this IServiceCollection services)
+private static IServiceCollection ConfigureMediator(this IServiceCollection services)
 {
     services
         .AddSingleton<DelegateMediatorFactory.Service>(s => s.GetService)
@@ -64,4 +64,30 @@ private static IServiceCollection AddMediator(this IServiceCollection services)
 ```
 
 _Remarks:_ to make it easier to register handlers and middleware, I recommend the usage of the library [Scrutor](https://www.nuget.org/packages/Scrutor/), which allows for assembly scan and even supports decorators.
+
+#### NuGet: SimpleSoft.Mediator.Microsoft.Extensions.DependencyInjection
+
+Because this is the new Microsoft facade for dependency injection libraries that are used by ASP.NET Core applications, the NuGet [SimpleSoft.Mediator.Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/simplesoft.mediator.microsoft.extensions.dependencyinjection) is available to make it easier to configure the mediator into the `IServiceCollection` instance. It offers some extension methods and a specialized `MicrosoftMediatorFactory` that can be used. Example configuration, equivalent to the previous example:
+
+```csharp
+private static IServiceCollection ConfigureMediator(this IServiceCollection services)
+{
+    services
+        .AddMediator(options => {
+            // here you can change the factory functions or lifetimes to use
+        });
+
+    // register middleware by their base interfaces
+    services
+        .AddMediatorMiddleware<LoggingMiddleware>(ServiceLifetime.Singleton)
+        .AddMediatorMiddlewareForCommands<TransactionCommandMiddleware>(); // defaults to scoped
+
+    // register handlers by their base interface
+    services
+        .AddMediatorHandlerForQuery<ConfigurationsQuery, Configurations, ConfigurationsQueryHandler>(ServiceLifetime.Singleton)
+        .AddMediatorHandlerForCommand<CreateUserCommand, CreateUserCommandHandler>(); // defaults to scoped
+
+    return services;
+}
+```
 
