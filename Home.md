@@ -1,12 +1,12 @@
 # Mediator
 Small .NET library that helps with the implementation of mediator pattern for commands, events and queries.
 
-Using a mediator instance, publish commands, broadcast events and fetch queries from their respective generic handlers.
+Using a mediator instance, send commands, broadcast events and fetch queries from their respective generic handlers.
 
 ## Documentation
 Check the rest of the documentation for more details:
 * [Mediator](https://github.com/simplesoft-pt/Mediator/wiki/Mediator) - mediator concepts and how to use it;
-* [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Commands) - commands, command handlers and how publish works;
+* [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Commands) - commands, command handlers and how send works;
 * [Events](https://github.com/simplesoft-pt/Mediator/wiki/Events) - events, event handlers and how broadcast works;
 * [Queries](https://github.com/simplesoft-pt/Mediator/wiki/Queries) - queries, query handlers and how fetch works;
 * [Middleware](https://github.com/simplesoft-pt/Mediator/wiki/Middleware) - explanation about the command, event and query pipeline;
