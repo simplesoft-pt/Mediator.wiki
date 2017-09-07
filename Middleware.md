@@ -13,7 +13,7 @@ The following interfaces and abstract classes are used to implement middleware i
 
 | Interface/Class | Description |
 | --- | --- |
-| `ICommandMiddleware` | interface that enables the interception of commands before or after the publish to the handler |
+| `ICommandMiddleware` | interface that enables the interception of commands before or after the send to the handler |
 | `IEventMiddleware` | interface that enables the interception of events before or after the broadcast to the handlers |
 | `IQueryMiddleware` | interface that enables the interception of queries before or after the data being fetched from the handler |
 | `IMiddleware` | interface used to aggregate all interception possibilities by implementing all the other interfaces |
@@ -29,8 +29,8 @@ The interface `ICommandMiddleware` has the following methods:
 
 | Method | Description |
 | --- | --- |
-| `OnCommandAsync<TCommand>` | invoked when a command without result is published into the mediator |
-| `OnCommandAsync<TCommand,TResult>` | invoked when a command that has a result is published into the mediator. It must return the publish result |
+| `OnCommandAsync<TCommand>` | invoked when a command without result is sent into the mediator |
+| `OnCommandAsync<TCommand,TResult>` | invoked when a command that has a result is sent into the mediator. It must return the command result |
 
 ### Parameters
 
@@ -39,12 +39,12 @@ Each method has the following parameters:
 | Parameter | Description |
 | --- | --- |
 | `CommandMiddlewareDelegate` | delegate with the next pipeline action, that will either be the next `ICommandMiddleware` or invoking the `ICommandHandler`. It must be invoked by the middleware, otherwise a flow short-circuit will happen |
-| `TCommand` | the command that was published into the mediator and will eventually be received by the handler |
+| `TCommand` | the command that was sent into the mediator and will eventually be received by the handler |
 | `CancellationToken` | the cancellation token that should be used to cancel the async execution |
 
 ### Example
 
-Lets imagine there was a requirement to log the _JSON_ of every published command and result, if applied. A possible implementation could be the following:
+Lets imagine there was a requirement to log the _JSON_ of every sent command and result, if applied. A possible implementation could be the following:
 
 ```csharp
 public class LoggingMiddleware : ICommandMiddleware {
@@ -145,7 +145,7 @@ Each method has the following parameters:
 
 ### Example
 
-Lets imagine there was a requirement to log the _JSON_ of every published query and its result. A possible implementation could be the following:
+Lets imagine there was a requirement to log the _JSON_ of every fetched query and its result. A possible implementation could be the following:
 
 ```csharp
 public class LoggingMiddleware : IQueryMiddleware {
