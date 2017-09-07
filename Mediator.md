@@ -45,7 +45,7 @@ To broadcast events into their handlers, the mediator offers the following metho
 
 | Method | Description |
 | --- | --- |
-| `BroadcastAsync<TEvent>` | publishes an `IEvent` into a collection of `IEventHandler<TEvent>`. The handler collection may be empty, if no handlers for this event are known |
+| `BroadcastAsync<TEvent>` | broadcasts an `IEvent` into a collection of `IEventHandler<TEvent>`. The handler collection may be empty, if no handlers for this event are known |
 
 Refer to the [event wiki](https://github.com/simplesoft-pt/Mediator/wiki/Events) for more implementation details about events and event handlers.
 
