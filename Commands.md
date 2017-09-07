@@ -1,4 +1,4 @@
-To be able to change application state, this library has support for commands that are published into a single and required command handler using generic variance.
+To be able to change application state, this library has support for commands that are sent into a single and required command handler using generic variance.
 
 ## Components
 
@@ -12,7 +12,7 @@ The following interfaces and abstract classes are used to implement the command 
 | `Command<TResult>` | abstract class that implements the `ICommand<TResult>` interface |
 | `ICommandHandler<TCommand>` | interface that will handle asynchronously a `TCommand` instance extending from `ICommand` |
 | `ICommandHandler<TCommand,TResult>` | interface that will handle asynchronously a `TCommand` instance extending from `ICommand<TResult>` and returning a given operation result |
-| `CommandHandlerNotFoundException` | exception thrown if no handler is found by the mediator when publishing a command |
+| `CommandHandlerNotFoundException` | exception thrown if no handler is found by the mediator when sending a command |
 
 ## Command properties
 
@@ -57,16 +57,16 @@ public class UserCommandHandler : ICommandHandler<CreateUserCommand,Guid>, IComm
 }
 ```
 
-## Publishing a command
+## Sending a command
 
-To publish a command, you only need the mediator instance and use the `PublishAsync` methods:
+To send a command, you only need the mediator instance and use the `SendAsync` methods:
 
 ```csharp
-var userId = await _mediator.PublishAsync<CreateUserCommand,Guid>(new CreateUserCommand {
+var userId = await _mediator.SendAsync<CreateUserCommand,Guid>(new CreateUserCommand {
   Email = "someone@domain.com",
   Password = "123456"
 }, ct);
-await _mediator.PublishAsync<DeleteUserCommand>(new DeleteUserCommand {
+await _mediator.SendAsync<DeleteUserCommand>(new DeleteUserCommand {
   UserId = userId
 }, ct);
 ```
