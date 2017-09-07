@@ -1,4 +1,4 @@
-Represented by the `IMediator` interface, this is the central component of this library. It adds support for publishing commands, to broadcast events and to fetch query data while keeping your services completely decoupled. It also offers a middleware pipeline for adding transversal behavior.
+Represented by the `IMediator` interface, this is the central component of this library. It adds support for sending commands, to broadcast events and to fetch query data while keeping your services completely decoupled. It also offers a middleware pipeline for adding transversal behavior.
 
 Explanation per type:
 * [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Mediator#commands)
@@ -18,24 +18,24 @@ The following interfaces and classes are used to implement the mediator:
 
 ## Commands
 
-To publish commands into their handlers, the mediator offers the following methods:
+To send commands into their handlers, the mediator offers the following methods:
 
 | Method | Description |
 | --- | --- |
-| `PublishAsync<TCommand>` | publishes an `ICommand` into its `ICommandHandler<TCommand>`. If the handler is not found, an `CommandHandlerNotFoundException` will be thrown |
-| `PublishAsync<TCommand,TResult>` | publishes an `ICommand<TResult>` into its `ICommandHandler<TCommand,TResult>` and returns the action result. If the handler is not found, a `CommandHandlerNotFoundException` will be thrown |
+| `SendAsync<TCommand>` | sends an `ICommand` into its `ICommandHandler<TCommand>`. If the handler is not found, an `CommandHandlerNotFoundException` will be thrown |
+| `SendAsync<TCommand,TResult>` | sends an `ICommand<TResult>` into its `ICommandHandler<TCommand,TResult>` and returns the action result. If the handler is not found, a `CommandHandlerNotFoundException` will be thrown |
 
 Refer to the [command wiki](https://github.com/simplesoft-pt/Mediator/wiki/Commands) for more implementation details about commands and command handlers.
 
 ### Command Lifecycle
 
-The mediator has a support for command middleware, which work as a flow pipeline when a command in published, as shown by the following diagram:
+The mediator has a support for command middleware, which work as a flow pipeline when a command in sent, as shown by the following diagram:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-commands.png" alt="command lifecycle" width="144">
 </p>
 
-When a command is published, the mediator will invoke all available instances of `ICommandMiddleware` and then invoke the handler.
+When a command is sent, the mediator will invoke all available instances of `ICommandMiddleware` and then invoke the handler.
 
 To know more details about how to intercept commands, please refer to the [command middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#commands).
 
