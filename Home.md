@@ -39,12 +39,16 @@ dotnet add package SimpleSoft.Mediator.Microsoft.Extensions.DependencyInjection
 dotnet add package SimpleSoft.Mediator.Microsoft.Extensions.Logging
 ```
 ## Compatibility
-This library is compatible with the folowing frameworks:
+This library is compatible with the following frameworks:
 
-* .NET Framework 4.0;
-* .NET Framework 4.5;
-* .NET Standard 1.0;
-* .NET Core 5.0
+* `SimpleSoft.Mediator.Abstractions`
+  * .NET Standard 1.0;
+* `SimpleSoft.Mediator`
+  * .NET Standard 1.0;
+* `SimpleSoft.Mediator.Microsoft.Extensions.DependencyInjection`
+  * .NET Standard 1.0;
+* `SimpleSoft.Mediator.Microsoft.Extensions.Logging`
+  * .NET Standard 1.1;
 
 ## Examples
 Usage examples of the mediator:
