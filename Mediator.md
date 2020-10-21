@@ -32,10 +32,10 @@ Refer to the [command wiki](https://github.com/simplesoft-pt/Mediator/wiki/Comma
 The mediator has a support for command middleware, which work as a flow pipeline when a command in sent, as shown by the following diagram:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-commands.png" alt="command lifecycle" width="144">
+  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/pipeline-commands.png" alt="command pipeline">
 </p>
 
-When a command is sent, the mediator will invoke all available instances of `ICommandMiddleware` and then invoke the handler.
+When a command is sent, the mediator will invoke all available instances of `IPipeline` and then invoke the handler.
 
 To know more details about how to intercept commands, please refer to the [command middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#commands).
 
@@ -54,10 +54,10 @@ Refer to the [event wiki](https://github.com/simplesoft-pt/Mediator/wiki/Events)
 The mediator has a support for event middleware, which work as a flow pipeline when an event is broadcast, as shown by the following diagram:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-events.png" alt="event lifecycle" width="288">
+  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/pipeline-events.png" alt="event pipeline">
 </p>
 
-When an event is broadcast, the mediator will invoke all available instances of `IEventMiddleware` and then invoke the collection of handlers.
+When an event is broadcast, the mediator will invoke all available instances of `IPipeline` and then invoke the collection of handlers.
 
 To know more details about how to intercept events, please refer to the [event middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#events).
 
@@ -76,9 +76,9 @@ Refer to the [query wiki](https://github.com/simplesoft-pt/Mediator/wiki/Queries
 The mediator has a support for query middleware, which work as a flow pipeline when a query is fetched, as shown by the following diagram:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/lifecycle-queries.png" alt="query lifecycle" width="144">
+  <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/pipeline-queries.png" alt="query lifecycle">
 </p>
 
-When a query is fetched, the mediator will invoke all available instances of `IQueryMiddleware` and then invoke the handler.
+When a query is fetched, the mediator will invoke all available instances of `IPipeline` and then invoke the handler.
 
 To know more details about how to intercept queries, please refer to the [query middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#queries).
