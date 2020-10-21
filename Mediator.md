@@ -1,4 +1,4 @@
-Represented by the `IMediator` interface, this is the central component of this library. It adds support for sending commands, to broadcast events and to fetch query data while keeping your services completely decoupled. It also offers a middleware pipeline for adding transversal behavior.
+Represented by the `IMediator` interface, this is the central component of this library. It adds support for sending commands, to broadcast events and to fetch query data while keeping your services completely decoupled. It also offers a pipeline for adding transversal behavior.
 
 Explanation per type:
 * [Commands](https://github.com/simplesoft-pt/Mediator/wiki/Mediator#commands)
@@ -27,17 +27,17 @@ To send commands into their handlers, the mediator offers the following methods:
 
 Refer to the [command wiki](https://github.com/simplesoft-pt/Mediator/wiki/Commands) for more implementation details about commands and command handlers.
 
-### Command Lifecycle
+### Command Pipeline
 
-The mediator has a support for command middleware, which work as a flow pipeline when a command in sent, as shown by the following diagram:
+The mediator supports the execution of pipelines when a command is sent, as shown by the following diagram:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/pipeline-commands.png" alt="command pipeline">
 </p>
 
-When a command is sent, the mediator will invoke all available instances of `IPipeline` and then invoke the handler.
+When a command is sent, the mediator will invoke all available instances of `IPipeline`, by the order they were registered, and then invoke the handler.
 
-To know more details about how to intercept commands, please refer to the [command middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#commands).
+To know more details about how to intercept commands, please refer to the [command pipeline wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#commands).
 
 ## Events
 
@@ -51,15 +51,15 @@ Refer to the [event wiki](https://github.com/simplesoft-pt/Mediator/wiki/Events)
 
 ### Event Lifecycle
 
-The mediator has a support for event middleware, which work as a flow pipeline when an event is broadcast, as shown by the following diagram:
+The mediator supports the execution of pipelines when an event is broadcast, as shown by the following diagram:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/pipeline-events.png" alt="event pipeline">
 </p>
 
-When an event is broadcast, the mediator will invoke all available instances of `IPipeline` and then invoke the collection of handlers.
+When an event is broadcast, the mediator will invoke all available instances of `IPipeline`, by the order they were registered, and then invoke all known handlers in parallel.
 
-To know more details about how to intercept events, please refer to the [event middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#events).
+To know more details about how to intercept events, please refer to the [event pipeline wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#events).
 
 ## Queries
 
@@ -73,12 +73,12 @@ Refer to the [query wiki](https://github.com/simplesoft-pt/Mediator/wiki/Queries
 
 ### Query Lifecycle
 
-The mediator has a support for query middleware, which work as a flow pipeline when a query is fetched, as shown by the following diagram:
+The mediator supports the execution of pipelines when a query is fetched, as shown by the following diagram:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/simplesoft-pt/Mediator/master/resources/pipeline-queries.png" alt="query lifecycle">
 </p>
 
-When a query is fetched, the mediator will invoke all available instances of `IPipeline` and then invoke the handler.
+When a query is fetched, the mediator will invoke all available instances of `IPipeline`, by the order they were registered, and then invoke the handler.
 
-To know more details about how to intercept queries, please refer to the [query middleware wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#queries).
+To know more details about how to intercept queries, please refer to the [query pipeline wiki](https://github.com/simplesoft-pt/Mediator/wiki/Middleware#queries).
